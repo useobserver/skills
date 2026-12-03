@@ -1,6 +1,6 @@
 ---
 name: observer-checks
-description: Designs, tests and changes individual Observer checks (metrics). Picks the source_type (http, tcp, dns, icmp, tls_cert, grpc, websocket, database, prometheus, otlp, cloudwatch, loki, elasticsearch, host, custom, heartbeat, manual, alert), fills source_config from the per-type reference, keeps secrets as env var references on the agent host, runs testProbe, and sets thresholds in the reported unit with strict operators. Use when the user says "add a check for", "monitor this URL", "watch our Postgres queue depth", "alert when the cert expires in 14 days", "what thresholds should I use", "make this check less noisy", or "change the interval". For first-time setup use observer-setup; for a metric that shows no data use observer-no-data; for cron job pings use observer-heartbeats; for managing a whole config file in git use observer-config-as-code.
+description: Designs, tests and changes individual Observer checks (metrics). Picks the source_type (http, tcp, dns, icmp, tls_cert, grpc, websocket, database, prometheus, otlp, cloudwatch, loki, elasticsearch, host, custom, heartbeat, manual, alert, third_party), fills source_config from the per-type reference, keeps secrets as env var references on the agent host, runs testProbe, and sets thresholds in the reported unit with strict operators. Use when the user says "add a check for", "monitor this URL", "watch our Postgres queue depth", "alert when the cert expires in 14 days", "what thresholds should I use", "make this check less noisy", or "change the interval". For first-time setup use observer-setup; for a metric that shows no data use observer-no-data; for cron job pings use observer-heartbeats; for managing a whole config file in git use observer-config-as-code.
 license: ISC
 ---
 
@@ -33,6 +33,7 @@ with `testProbe` (`write:metrics` or `write:config`).
 | A cron job or scheduled task checking in | [heartbeat](references/heartbeat.md) | s since last ping |
 | A status someone sets by hand | [manual](references/manual.md) | none |
 | Alerts from Alertmanager, Grafana, Datadog and others | [alert](references/alert.md) | 0, 1 or 2 |
+| A provider's own status page, such as Stripe or AWS (experimental) | [third_party](references/third_party.md) | 0, 1 or 2 |
 
 Read the reference for the chosen type before writing `source_config`. The
 references are generated from the same schemas Observer validates with.
@@ -47,6 +48,18 @@ Their interval and locations are changed in the console. `applyConfig` leaves
 hosted checks unchanged: it does not create, update or prune them, and a
 document entry that names one is reported as a warning. Everything in the
 steps below is about checks an agent runs.
+
+### Third-party checks
+
+A `third_party` metric follows the status a provider reports on its own
+public status page. Third-party checks are an experimental feature; say so
+when you offer one. Observer reads the provider's feed itself: no agent, no
+thresholds to set, and no `testProbe`. The value is the provider's claim,
+not a measurement, so a third-party check cannot back an SLO or join a
+service; on a status page it shows in its own section and never changes the
+page's status or uptime. Create it with `applyConfig` from the
+[reference](references/third_party.md). If the apply answers that
+third-party checks aren't available yet, they are switched off: say so.
 
 ## 2. Keep secrets on the agent host
 
@@ -75,7 +88,8 @@ header are rejected.
    are not sent then, and the result may differ from what the agent sees.
    Check `mode` before trusting the result.
 
-`otlp`, `custom`, `manual`, `heartbeat` and `alert` cannot be tested.
+`otlp`, `custom`, `manual`, `heartbeat`, `alert` and `third_party` cannot be
+tested.
 
 ## 4. Set thresholds
 
@@ -102,8 +116,9 @@ header are rejected.
 
 Whole minutes, never seconds. `interval` (how often the agent samples) 1 to
 60, default 1. `interval_agent_push` (how often it sends samples; a status
-change is sent at once) 5 to 60, default 15, plan floor 10 on Free and
-Starter, 5 on Pro and up. A value like 300 is rejected as seconds.
+change is sent at once) 5 to 60, default 15, plan floor 10 on Free,
+Personal and Starter, 5 on Pro and up. A value like 300 is rejected as
+seconds.
 
 ## 6. Create or change the metric
 

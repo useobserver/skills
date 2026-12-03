@@ -42,16 +42,16 @@ items suspended for being over a plan limit.
 
 ## Rules that catch people out
 
-- **New metrics need all four threshold fields** (heartbeat, manual and
-  alert metrics excepted). On update, omitted threshold fields keep their
+- **New metrics need all four threshold fields** (heartbeat, manual, alert
+  and third-party metrics excepted). On update, omitted threshold fields keep their
   stored values.
 - **Intervals are whole minutes.** `interval` 1 to 60; `interval_agent_push`
-  5 to 60 with a plan floor of 10 on Free and Starter. 300 is rejected with a
-  hint that it looks like seconds.
+  5 to 60 with a plan floor of 10 on Free, Personal and Starter. 300 is
+  rejected with a hint that it looks like seconds.
 - **`agent` is an exact agent name.** A name matching no agent, or two, fails
   the whole document. A metric that needs an agent but names none is accepted
-  with a warning and gets no data. Heartbeat and alert metrics must not name
-  one.
+  with a warning and gets no data. Heartbeat, alert and third-party metrics
+  must not name one.
 - **`services[].metrics` is the exact member set** when present (`[]`
   removes all members); omit it to leave members alone. A service's metrics
   are its members plus the metrics its SLOs measure.

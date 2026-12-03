@@ -32,11 +32,11 @@ To give someone the address, use `public_url`.
    | Field | Values |
    |---|---|
    | `title` | 2 to 120 characters |
-   | `layout` | `minimal`, `aurora`, `blueprint` |
+   | `layout` | `minimal` (the Pulse layout), `blueprint`, `signal` |
    | `timezone` | IANA name, for example `Europe/London` (default UTC) |
    | `locale` | `en`, `es`, `fr`, `de`, `pt-BR`, `it`, `nl`, `ja`, `ar`, `zh-CN` |
    | `allow_subscriptions`, `show_auto_refresh` | true or false |
-   | `hide_branding` | true needs a paid plan |
+   | `hide_branding` | true needs Starter or above |
    | `footer_links` | up to 5 `{ label, href }`; replaces the whole list |
    | `metric_group_order` | group names in order, `null` for ungrouped; `null` resets |
    | `metric_group_summary` | show each group as one summary row |

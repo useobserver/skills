@@ -26,9 +26,16 @@ default and never return a key.
 | `revoked` | its key is rejected (console kill switch) |
 
 `connected_ever` stays true once an agent has run; `version`,
-`first_seen_at` and `last_heartbeat_at` help with upgrades and outages. An
-offline agent triggers the `agent.offline` alert 3 to 5 minutes after its last
-heartbeat, if an alert destination subscribes to it.
+`first_seen_at` and `last_heartbeat_at` help with upgrades and outages.
+
+The `agent.offline` alert opens once an agent has sent no heartbeat for its
+own delay: 3 minutes by default, or 10 or 30 minutes, or never. The delay is
+set per agent in the console, on the agent's page under Alerts ("When it
+stops reporting"); the API, MCP tools and config documents do not carry it.
+Observer checks every 2 minutes, so the alert can arrive up to 2 minutes
+after the delay. Alert destinations that subscribe to `agent.offline` hear
+it. When no destination would, the organization's admins get an email
+instead, and another when the agent is back.
 
 ## Install a new agent
 
@@ -39,8 +46,8 @@ heartbeat, if an alert destination subscribes to it.
    `connected_ever` is false (rotate its key with `invalidate_immediately`);
    otherwise create a new one with a distinct name. Names are not enforced
    unique, but config documents match agents by name, so keep them unique.
-3. `getMe` quotas: agents count toward the plan (Free 1, Starter 3, Pro 10,
-   Business 25).
+3. `getMe` quotas: agents count toward the plan (Free 1, Personal 1,
+   Starter 3, Pro 10, Business 25).
 4. `createAgent` with `{ "name": "..." }` and `target=<target>`. Add
    `prometheus_url` only if it will run PromQL. Ask for one `target`, not
    `include=install`.

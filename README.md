@@ -19,9 +19,11 @@ would.
 
 The MCP server is `https://mcp.use.observer/mcp`. Sign-in is OAuth: your
 client opens a browser, an organization owner approves the scopes, and no key
-is pasted anywhere. The MCP server runs on the public API, which starts on the
-Starter plan; an organization on Free gets a one-time 14-day Starter trial
-when it first approves a connection.
+is pasted anywhere. A client connected this way works on every plan: on Free
+and Personal an organization's OAuth clients can make up to 500 requests a
+day and 30 a minute between them, and on Starter and up they share the plan's
+API quota. Connecting never starts a
+trial. API keys need Starter or above.
 
 ### Claude Code (skills and MCP server in one plugin)
 
@@ -139,14 +141,18 @@ needs an explicit grant.
 
 | Skill needs | Scopes beyond the preset | Plan |
 |---|---|---|
-| Incidents | `write:incidents` | Starter and up (AI drafts use the plan's AI allowance) |
-| Maintenance | `read:maintenances`, `write:maintenances` | Starter and up |
-| Manual status, heartbeat URL rotation | `write:metrics` | Starter and up |
-| Deploy markers | `write:change_events` | Starter and up |
-| SLA statements | `read:sla` | Business and Enterprise |
+| Incidents | `write:incidents` | Every plan (AI drafts: Personal and up, within the plan's AI allowance) |
+| Maintenance | `read:maintenances`, `write:maintenances` | Every plan |
+| Manual status, heartbeat URL rotation | `write:metrics` | Every plan |
+| Deploy markers | `write:change_events` | Every plan |
+| SLA statements | `read:sla` | Pro and up |
 | Signed incident evidence | none (`read:incidents`) | Business and Enterprise |
 | Audit log | `read:audit` | Business and Enterprise |
 | SLOs | none | Starter (3), Pro and up (unlimited) |
+
+"Every plan" means through an OAuth connection: on Free and Personal it is
+held to the 500 requests a day above. An API key with these scopes needs
+Starter or above.
 
 Full scope list: https://docs.use.observer/api/getting-started/auth
 

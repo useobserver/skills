@@ -8,7 +8,7 @@ license: ISC
 
 SLA Ledger turns each customer contract into a statement per period:
 attainment per line, met or missed, and any calculated credit. Statements are
-hashed and can be signed. SLA Ledger is on the Business and Enterprise plans.
+hashed and can be signed. SLA Ledger is on the Pro plan and above.
 
 Needs: `read:sla` (statements), `read:incidents` (incidents and evidence),
 `read:audit` (audit log, Business and up), `read:slos`. `read:sla` and

@@ -4,6 +4,14 @@ All notable changes to the Observer skills and plugin. Versions follow
 semantic versioning. The version here matches `.claude-plugin/plugin.json`,
 `plugin.json` and `gemini-extension.json`.
 
+## [2.2.0] - 2026-12-03
+
+- `observer-checks` covers third-party checks (`source_type: third_party`), which follow the status a provider reports on its own status page. They are experimental and the skill says so. A new generated reference, `references/third_party.md`, lists the fields.
+- Connecting over OAuth works on every plan and never starts a trial. On Free and Personal an organization's OAuth clients can make up to 500 requests a day. API keys need Starter or above; approving the device flow or the key page on Free starts the one 14-day Starter trial. The README and `observer-connect` said the MCP server needed Starter and that the first OAuth approval started the trial.
+- The Personal plan is in the agent quotas and the push interval floor (10 minutes on Free, Personal and Starter). SLA statements are on Pro and up, not Business. Hiding Observer branding needs Starter or above.
+- The `agent.offline` alert follows each agent's own delay (3, 10 or 30 minutes, or no alert, set in the console), and admins get an email when no alert destination would receive it.
+- Status page layouts: `minimal` (Pulse), `blueprint` and `signal`. `aurora` is a retired name for `minimal` and is no longer listed.
+
 ## [2.1.2] - 2026-11-14
 
 - The reference files no longer carry configuration that reads an API key from an environment variable. `observer-connect` still says to keep a key in an environment variable and never in a file, and links the page with each client's exact form; OAuth stays the default. The CI example for change events uses a placeholder and says to reference a CI secret.

@@ -11,8 +11,8 @@ budget is what is left of the allowed non-healthy time. SLOs belong to a
 service and measure one metric.
 
 Needs: `read:slos` to read. Creating and changing SLOs uses `applyConfig`
-(`write:config`). Plans: none on Free, 3 on Starter, unlimited on Pro and up;
-check `getMe` quotas before creating.
+(`write:config`). Plans: none on Free or Personal, 3 on Starter, unlimited on
+Pro and up; check `getMe` quotas before creating.
 
 ## Read an SLO
 

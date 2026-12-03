@@ -84,7 +84,8 @@ For a quick question, answer it here with read tools:
 Facts that apply everywhere:
 
 - Intervals in config are whole minutes: `interval` 1 to 60,
-  `interval_agent_push` 5 to 60 with a plan floor of 10 on Free and Starter.
+  `interval_agent_push` 5 to 60 with a plan floor of 10 on Free, Personal
+  and Starter.
 - Threshold operators are strict: `over` is `>`, `under` is `<`, `equal` is
   `=`. A value matching neither the healthy nor the unhealthy rule is
   degraded.

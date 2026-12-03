@@ -12,12 +12,12 @@ Keys match `^[a-z0-9][a-z0-9-]{0,62}$` and identify an object across applies.
 | `description` | no | |
 | `source_type` | yes | See the observer-checks skill for every type |
 | `source_config` | yes | Shape depends on `source_type`. Secrets are env var names (`*_ref`) |
-| `thresholds` | on create | `healthy_operation`, `healthy_value`, `unhealthy_operation`, `unhealthy_value`. Operators `over` (>), `under` (<), `equal` (=). Not required for heartbeat, manual and alert metrics; heartbeat and alert metrics derive their own |
-| `agent` | most types | Exact name of an Observer Agent. Not allowed on heartbeat or alert metrics |
+| `thresholds` | on create | `healthy_operation`, `healthy_value`, `unhealthy_operation`, `unhealthy_value`. Operators `over` (>), `under` (<), `equal` (=). Not required for heartbeat, manual, alert and third-party metrics; heartbeat, alert and third-party metrics derive their own |
+| `agent` | most types | Exact name of an Observer Agent. Not allowed on heartbeat, alert or third-party metrics |
 | `interval` | no | Minutes, 1 to 60, default 1 |
-| `interval_agent_push` | no | Minutes, 5 to 60, default 15; at least 10 on Free and Starter |
-| `dwell_seconds_to_breach` | no | Seconds, 0 to 3600, default 180 (0 for new heartbeat and alert metrics) |
-| `dwell_seconds_to_recover` | no | Seconds, 0 to 3600, default 300 (0 for new heartbeat and alert metrics) |
+| `interval_agent_push` | no | Minutes, 5 to 60, default 15; at least 10 on Free, Personal and Starter |
+| `dwell_seconds_to_breach` | no | Seconds, 0 to 3600, default 180 (0 for new heartbeat, alert and third-party metrics) |
+| `dwell_seconds_to_recover` | no | Seconds, 0 to 3600, default 300 (0 for new heartbeat, alert and third-party metrics) |
 
 ## services[]
 

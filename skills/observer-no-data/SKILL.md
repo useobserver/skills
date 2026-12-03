@@ -66,9 +66,12 @@ missing from the page or marked private. Check `getPage` metrics.
 | `revoked` | its key is rejected | a new key is needed (`observer-agent`) |
 
 Timing: the agent sends a heartbeat about every 30 seconds. After 90 seconds
-without one the console shows it as Stopped; after 180 seconds it counts as
-offline for alerting, and the `agent.offline` alert arrives 3 to 5 minutes
-after the last heartbeat.
+without one the console shows it as Stopped. The `agent.offline` alert opens
+after the agent's own delay, set per agent in the console: 3 minutes by
+default, or 10 or 30 minutes, or no alert. Observer checks every 2 minutes,
+so the alert can arrive up to 2 minutes after that. When no alert
+destination would receive it, the organization's admins get an email
+instead.
 
 For an offline or never-connected agent, ask the user to run the logs command
 (`getAgent` with `target=<their target>` returns

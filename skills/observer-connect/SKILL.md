@@ -1,6 +1,6 @@
 ---
 name: observer-connect
-description: Connects an AI client to the Observer MCP server and fixes access problems. Covers OAuth sign-in (no key pasted), the device flow that gives an agent its own scoped API key, a manual API key, the read-only endpoint, scopes and step-up, the Starter trial for organizations on Free, and confirming the organization with getMe. Use when the Observer tools are missing or failing with 401 or 403, or the user says "connect Observer", "give my agent access to my status page", "I don't have an Observer account yet", "add the Observer MCP server", "why do I get insufficient_scope", "read-only access only", or "which org did I connect". For first-time setup after connecting use observer-setup; for routing a general request use observer.
+description: Connects an AI client to the Observer MCP server and fixes access problems. Covers OAuth sign-in (no key pasted), the device flow that gives an agent its own scoped API key, a manual API key, the read-only endpoint, scopes and step-up, plan limits on Free and Personal, and confirming the organization with getMe. Use when the Observer tools are missing or failing with 401 or 403, or the user says "connect Observer", "give my agent access to my status page", "I don't have an Observer account yet", "add the Observer MCP server", "why do I get insufficient_scope", "read-only access only", or "which org did I connect". For first-time setup after connecting use observer-setup; for routing a general request use observer.
 license: ISC
 ---
 
@@ -8,8 +8,11 @@ license: ISC
 
 The Observer MCP server is at `https://mcp.use.observer/mcp`. It holds no data:
 each call goes to the Observer public API with the connection's OAuth token or
-API key, and the same scopes and plan rules apply. The public API, and so the
-MCP server, needs the Starter plan or above.
+API key, and the same scopes and plan rules apply. A client connected over
+OAuth works on every plan: on Free and Personal the organization's OAuth
+clients can make up to 500 requests a day and 30 a minute between them; on
+Starter and up they share the plan's API quota. An API key (steps B and C)
+needs Starter or above. Approving an OAuth connection never starts a trial.
 
 Never ask the user for their password, and never copy, print or store tokens
 or keys beyond what a step below says.
@@ -46,8 +49,9 @@ If it fails:
 
 - Approval page says to ask an owner: the user is a member, not an owner.
   An owner must approve, or create a key for them.
-- Approval page asks to upgrade: the organization is on Free and has used
-  its one Starter trial.
+- A tool returns 429 `rate_limited`: the organization used its requests for
+  the minute or the UTC day. On Free and Personal that is 500 a day and 30 a
+  minute. The error says when to retry; wait, or the organization upgrades.
 - A tool returns 403 `insufficient_scope`: the error names every missing
   scope. A client with step-up authorization reopens the approval page for
   them; otherwise tell the user which scopes to add and reconnect, or use a
@@ -74,9 +78,12 @@ The user approves one link and you receive a scoped `obs_pub_` key.
    Keep `device_code` to yourself: never print, log or show it.
 2. Show the user `user_code` and `verification_uri_complete` (open it in
    their browser if you can). They check the code matches, sign in or sign
-   up, and approve. Only an owner can approve. An organization on Free gets
-   a one-time 14-day Starter trial with no card; afterwards it returns to
-   Free and nothing is deleted.
+   up, and approve. Only an owner can approve. A key needs Starter or above.
+   On an organization on Free that has never had a trial, approving starts
+   its one 14-day Starter trial, with no card, and the approval page says
+   so; afterwards it returns to Free and nothing is deleted. On Personal, or
+   on Free after the trial, the page asks to upgrade instead: use OAuth
+   (step A), which works on every plan.
 3. Poll every `interval` seconds (5):
 
    ```bash
@@ -107,6 +114,7 @@ The user approves one link and you receive a scoped `obs_pub_` key.
 Send the user to `https://use.observer/connect?client=<client>`. After
 approving they see the key once with a ready-made config for their client.
 They can add the config themselves, or paste the key to you for step B.5.
+The plan rules of step B.2 apply.
 
 ## Step D: read-only endpoint
 
