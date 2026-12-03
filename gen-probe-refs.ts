@@ -35,11 +35,15 @@ const outDir = join(resolve(process.env.SKILLS_ROOT ?? process.cwd()), "skills",
 mkdirSync(outDir, { recursive: true });
 
 // Types that never run on an Observer Agent.
-const AGENTLESS = new Set(["heartbeat", "manual", "alert"]);
+const AGENTLESS = new Set(["heartbeat", "manual", "alert", "third_party"]);
 // Types whose status does not come from thresholds you write.
-const NO_THRESHOLDS = new Set(["heartbeat", "manual", "alert"]);
-// Deprecated alias, documented inside http.md instead of its own file.
-const SKIP = new Set(["mtls_http"]);
+const NO_THRESHOLDS = new Set(["heartbeat", "manual", "alert", "third_party"]);
+// mtls_http: deprecated alias, documented inside http.md instead of its own
+// file. datadog, gcp_monitoring, azure_monitor: the schemas exist, but the
+// agent's readers are placeholders that report no data, so the skills do not
+// offer them yet. Give each a NOTES entry and drop it from here once its
+// reader ships.
+const SKIP = new Set(["mtls_http", "datadog", "gcp_monitoring", "azure_monitor"]);
 
 const ENV_REF = "^[A-Z][A-Z0-9_]*$";
 
@@ -208,6 +212,21 @@ const NOTES: Record<string, Note> = {
     summary: "No probe. Status follows alerts that inbound alert sources (Alertmanager, Grafana, Datadog, CloudWatch, generic JSON) route to the metric: a firing alert makes it unhealthy or degraded.",
     rules: ["Inbound sources and their routing rules are set up in the console, not through the API.", "No agent and no thresholds."],
     example: {},
+  },
+  third_party: {
+    title: "Third-party checks (experimental)",
+    summary: "No probe. Observer reads the status a provider (Stripe, AWS, Cloudflare and others) reports on its own public status page, from the feed that page publishes, and records the worst state it reports for what the check watches. It is the provider's claim, not a measurement. Third-party checks are an experimental feature: say so when you offer one.",
+    rules: [
+      "Must not name an `agent` or `agent_id`. Thresholds are derived (healthy `under` 1, unhealthy `over` 1) and a document's thresholds are ignored; `interval_agent_push` is fixed at 5.",
+      "`provider` is the slug of a built-in provider, for example `github` or `stripe`. Leave it out for a page added by its URL.",
+      "`components` empty: the provider's overall status. Otherwise the worst state among the picked components, up to 50, matched by the provider's own `id`. The easiest way to get ids is to create the check in the console and read it back with `exportConfig`.",
+      "`feed_url` is required for `platform: feed`. `page_id` is required for `status_io` (the Status.io page id), `statuspal` (the Statuspal subdomain) and `uptime_kuma` (the status page slug); for `cachet` it is `v2` or absent. `aws` and `oci` need at least one component; an `oci` id is `<region>/<service>`. `regions` applies to `gcp` only.",
+      "Cannot back an SLO and cannot be a member of a service. A page's `metrics` may name one: it shows in the page's Third-party services section and never changes the page's status or uptime.",
+      "An existing metric cannot switch into or out of `third_party`; create a new one under a new key.",
+      "A new check's dwell windows default to 0 unless set. A feed not read successfully for 10 minutes reads `no_data`.",
+      "Counts toward the plan's metric limit and its third-party check limit: Free 3, Personal 5, Starter 10, Pro 25, Business 100.",
+    ],
+    example: { provider: "github", platform: "statuspage", page_url: "https://www.githubstatus.com" },
   },
 };
 
