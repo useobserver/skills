@@ -31,7 +31,10 @@ default and never return a key.
 The `agent.offline` alert opens once an agent has sent no heartbeat for its
 own delay: 3 minutes by default, or 10 or 30 minutes, or never. The delay is
 set per agent in the console, on the agent's page under Alerts ("When it
-stops reporting"); the API, MCP tools and config documents do not carry it.
+stops reporting"), or with `offline_alert_after_minutes` (3, 10, 30, or 0
+for no alert): `createAgent` takes it, every agent read returns it, and
+`PATCH /agents/{id}` in the API changes it. Config documents do not carry
+it. A CI or trial agent that comes and goes should use 0.
 Observer checks every 2 minutes, so the alert can arrive up to 2 minutes
 after the delay. Alert destinations that subscribe to `agent.offline` hear
 it. When no destination would, the organization's admins get an email
