@@ -78,9 +78,11 @@ items suspended for being over a plan limit.
 with the id or the config key. Confirm with the user first; it cannot be
 undone.
 
-- 409 `not_config_managed`: made in the console; delete it there.
+- 409 `not_config_managed`: made in the console; delete it there. A
+  hosted check is the exception: `deleteMetric` removes it by its id.
 - 409 `in_use`: show `referenced_by` to the user and repeat with
   `cascade: true` only after they agree to lose or detach those too.
+- 409 `demo_readonly`: demo data; the user removes it in Settings.
 - 409 `custom_domain_attached` (pages): remove the domain in the console
   first.
 - Then remove the object from the document, or the next apply re-creates it.

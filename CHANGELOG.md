@@ -10,6 +10,7 @@ semantic versioning. The version here matches `.claude-plugin/plugin.json`,
 - Connecting over OAuth works on every plan and never starts a trial. On Free and Personal an organization's OAuth clients can make up to 500 requests a day. API keys need Starter or above; approving the device flow or the key page on Free starts the one 14-day Starter trial. The README and `observer-connect` said the MCP server needed Starter and that the first OAuth approval started the trial.
 - The Personal plan is in the agent quotas and the push interval floor (10 minutes on Free, Personal and Starter). SLA statements are on Pro and up, not Business. Hiding Observer branding needs Starter or above.
 - The `agent.offline` alert follows each agent's own delay (3, 10 or 30 minutes, or no alert), set in the console or with `offline_alert_after_minutes` on `createAgent` (API 1.8.0), and admins get an email when no alert destination would receive it.
+- Removing a hosted check: `deleteMetric` with its id, and `cascade: true` only once the user agrees, as it also deletes SLOs on the check. `observer-config-as-code` lists the 409 `demo_readonly` answer.
 - Status page layouts: `minimal` (Pulse), `blueprint` and `signal`. `aurora` is a retired name for `minimal` and is no longer listed.
 
 ## [2.1.2] - 2026-11-14

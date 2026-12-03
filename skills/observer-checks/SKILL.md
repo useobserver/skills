@@ -46,8 +46,11 @@ an experimental feature; say so when you offer one. Through the API they are
 HTTP(S) checks of public URLs only, and the check goes on a status page.
 Their interval and locations are changed in the console. `applyConfig` leaves
 hosted checks unchanged: it does not create, update or prune them, and a
-document entry that names one is reported as a warning. Everything in the
-steps below is about checks an agent runs.
+document entry that names one is reported as a warning. To remove one, call
+`deleteMetric` with its id: it sits on a status page, so it answers 409
+`in_use`; show `referenced_by` and repeat with `cascade: true` only once the
+user agrees (it also deletes SLOs on the check). Everything in the steps
+below is about checks an agent runs.
 
 ### Third-party checks
 
