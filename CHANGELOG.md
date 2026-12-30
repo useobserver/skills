@@ -4,6 +4,13 @@ All notable changes to the Observer skills and plugin. Versions follow
 semantic versioning. The version here matches `.claude-plugin/plugin.json`,
 `plugin.json` and `gemini-extension.json`.
 
+## [2.3.1] - 2026-12-30
+
+If you installed the skills with `npx skills add`, run it again: it left out
+`observer`, the main skill, which checks the connection, sets the safety rules
+and picks the right skill for a job. A colon in its description made the
+installer skip it.
+
 ## [2.3.0] - 2026-12-30
 
 Your assistant now knows what Observer released at the end of December. If you
