@@ -48,7 +48,7 @@ const STRICT_COVERAGE = process.argv.includes("--strict-coverage");
 const SKIP_DIRS = new Set([".git", ".tools", "node_modules", "results", "suite"]);
 const TEXT_EXT = /\.(md|mjs|js|ts|json|ya?ml|txt|svg|toml)$|^LICENSE$|^\.gitignore$/;
 // camelCase words that start like an operation; used to spot tool names.
-const TOOL_LIKE = /`((?:list|get|create|delete|patch|update|apply|export|rotate|test|draft|publish|resolve|append|add|set|start|complete|cancel)[A-Z][A-Za-z]*)`/g;
+const TOOL_LIKE = /`((?:list|get|create|delete|patch|update|apply|export|rotate|test|draft|publish|resolve|append|add|set|start|complete|cancel|post)[A-Z][A-Za-z]*)`/g;
 
 const errors = [];
 const warnings = [];

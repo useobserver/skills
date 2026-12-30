@@ -107,6 +107,20 @@ const NOTES: Record<string, Note> = {
     ],
     example: { host: "api.example.com", port: 443 },
   },
+  domain_expiry: {
+    title: "Domain name expiry",
+    summary: "Asks the registry when a domain name's registration runs out and reports the days left. Needs Observer Agent 1.11.0 or newer.",
+    rules: [
+      "This is the registration of the name, renewed at a registrar. For the certificate of a server use `tls_cert`.",
+      "`domain` can be a host such as `status.example.com`: the agent then asks about the name it belongs to.",
+      "Thresholds to start from: healthy `over` 30, unhealthy `under` 7.",
+      "The agent keeps an answer for 12 hours whatever the interval, and asks again 15 minutes after a failure. While a registry can't be reached, the last date it gave counts for up to a week.",
+      "Some endings don't publish the date, `.de`, `.nl`, `.eu`, `.ch` and `.es` among them: the check has no data with the reason `domain_expiry_unpublished`. Run `testProbe` before you create it, and point the user to their registrar's reminder instead.",
+      "`.it` and `.jp` names renew by themselves and the registry moves the date afterwards (the day after for `.jp`, up to 15 days later for `.it`), so the check reaches 0 once a year even when all is well. Say so when you create one.",
+      "The agent's network must allow HTTPS to `data.iana.org` and the registry, and TCP port 43 to `whois.iana.org` and the registry for endings without RDAP.",
+    ],
+    example: { domain: "example.com" },
+  },
   grpc: {
     title: "gRPC health check",
     summary: "Calls the standard gRPC health service (grpc.health.v1.Health/Check). Reports 1 for SERVING and 0 for NOT_SERVING, or the round trip in milliseconds with `interpretation: latency`.",
