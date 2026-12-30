@@ -48,7 +48,7 @@ Keys match `^[a-z0-9][a-z0-9-]{0,62}$` and identify an object across applies.
 | `key` | yes | |
 | `subdomain` | yes | `^[a-z0-9-]{3,32}$`, globally unique: `<subdomain>.use.observer` |
 | `metrics` | no | References in display order, or `{ metric, group, order }`. The exact list of the page's metrics: leaving it out removes every metric from the page |
-| settings | no | `title`, `layout`, `timezone`, `locale`, `allow_subscriptions`, `show_auto_refresh`, `hide_branding`, `footer_links`, `metric_group_order`, `metric_group_summary`, `seo_description`, `seo_noindex`, `theme: { preset }`, and `access_mode: public` only. See the observer-status-page skill |
+| settings | no | `title`, `layout`, `timezone`, `locale`, `allow_subscriptions`, `show_auto_refresh`, `hide_branding`, `footer_links`, `metric_group_order`, `metric_group_summary`, `seo_description`, `seo_noindex`, `announcement`, `support_link`, `intro`, `time_format`, `theme: { preset }`, and `access_mode: public` only. See the observer-status-page skill |
 
 Settings left out of a page entry keep their current value.
 

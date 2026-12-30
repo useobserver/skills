@@ -1,6 +1,6 @@
 ---
 name: observer-status-page
-description: Changes how an Observer status page looks and what it shows. Reads pages with listPages and getPage, changes settings with updatePage (title, layout, time zone, language, subscriptions, auto-refresh, branding, footer links, metric group order and summary rows, search engine settings, theme preset), arranges which metrics show in which group and order through a config document, and makes a protected page public only after explicit confirmation. Explains what stays in the console (password, IP allow-list, JWT, customer-scoped and SSO access, custom CSS, custom domains). Use when the user says "what's our status page URL", "rename the status page", "switch the page to German", "group the metrics by region", "hide the Powered by Observer link", "use the midnight theme", "stop search engines indexing the page", or "make the page public". For adding new checks use observer-checks; for the whole config file in git use observer-config-as-code.
+description: Changes how an Observer status page looks and what it shows. Reads pages and changes their settings (title, layout, time zone, language, subscriptions, branding, links, announcement, group order, search engine settings, theme preset), posts news on a page (what visitors should know that is neither an incident nor planned work), arranges metrics in groups through a config document, and makes a protected page public only after explicit confirmation. Explains what stays in the console (password, IP allow-list, JWT, customer-scoped and SSO access, custom CSS, custom domains). Use when the user says "what's our status page URL", "switch the page to German", "group the metrics by region", "hide the Powered by Observer link", "use the Panel layout", "tell customers the old API is ending", "stop search engines indexing the page", or "make the page public". For outages use observer-incidents; for planned work observer-maintenance; for new checks observer-checks; for the config file in git observer-config-as-code.
 license: ISC
 ---
 
@@ -12,7 +12,11 @@ document. Through the API, which metrics show and how they are grouped
 changes only through a config document (the console page editor can also
 change them).
 
-Needs: `read:config`; changes need `write:config`.
+Needs: `read:config`; changes need `write:config`. News needs `read:incidents`
+to read and `write:incidents` to post, because visitors see it. A client that
+signed in with OAuth has both, unless the user unticked `write:incidents`; a
+key from the device flow cannot post. On a scope error, ask the user to add
+it. Do not retry.
 
 ## Read first
 
@@ -32,16 +36,20 @@ To give someone the address, use `public_url`.
    | Field | Values |
    |---|---|
    | `title` | 2 to 120 characters |
-   | `layout` | `minimal` (the Pulse layout), `blueprint`, `signal` |
+   | `layout` | `minimal` (the Pulse layout), `panel`, `blueprint`, `signal` |
    | `timezone` | IANA name, for example `Europe/London` (default UTC) |
    | `locale` | `en`, `es`, `fr`, `de`, `pt-BR`, `it`, `nl`, `ja`, `ar`, `zh-CN` |
    | `allow_subscriptions`, `show_auto_refresh` | true or false |
    | `hide_branding` | true needs Starter or above |
+   | `announcement` | `{ text, link, ends_at }`, one fixed line in the header; `text` up to 200 characters; `null` removes it |
+   | `support_link` | `{ href, label }`, a header button; https or `mailto:`; `null` removes it |
+   | `intro` | one sentence under the title, up to 200 characters |
+   | `time_format` | `24h` (default) or `12h` |
    | `footer_links` | up to 5 `{ label, href }`; replaces the whole list |
    | `metric_group_order` | group names in order, `null` for ungrouped; `null` resets |
    | `metric_group_summary` | show each group as one summary row |
    | `seo_description`, `seo_noindex` | search engine text; ask engines not to index |
-   | `theme` | `{ "preset": "<slug>" }`, replaces colours, fonts and spacing |
+   | `theme` | `{ "preset": "<slug>" }`, replaces colours, fonts and spacing; slugs below |
    | `access_mode` | only `public` (see below) |
 
 2. Show the user the before and after values. Page changes are visible to
@@ -50,6 +58,14 @@ To give someone the address, use `public_url`.
    that changed.
 4. Verify: compare `changed` with what you meant to change, and `getPage`
    if anything looks off.
+
+Theme presets: `minimal-dark`, `minimal-light`, `vibrant-card`, `monochrome`,
+`corporate-blue`, `terminal-green`, `pastel`, `serif-newspaper`, `panel-dark`,
+`panel-light`, `blueprint-dark`, `blueprint-light`. Any preset works with any
+layout. A page without a theme of its own takes the layout's own colours, so to
+switch to Panel, `layout` is often enough. `getPage` shows the current preset as
+`theme_preset`. Applying one replaces colours and fonts the user chose by hand
+in the console: say that first.
 
 If a config document names that setting for the page, update the document
 too, or its next apply sets the old value again.
@@ -62,6 +78,34 @@ it in this conversation: name the current mode, say that its protection will
 be removed, and get an explicit yes. Restating `public` on a public page
 changes nothing. The other access modes carry credentials and are set only in
 the console.
+
+## Post news
+
+News is for what visitors should know that is not a problem: an old API
+version that ends, new support hours, a new sender address. It does not change
+the page's status. For an outage open an incident (`observer-incidents`); for
+planned work schedule a window (`observer-maintenance`).
+
+1. `listPageNews` with the page's id: check it isn't there already.
+2. Agree the text and show it in full:
+   - `title`, up to 140 characters.
+   - `body`, plain text up to 5,000 characters. Optional.
+   - `top_until`, the time until which it stands at the top of the page.
+     Without it, the news is only in the page's history.
+   - `notify_subscribers`, default false. Ask; never turn it on by yourself.
+3. After an explicit yes, `postPageNews`. It is on the page and in its feeds at
+   once. It cannot be reworded, and subscribers cannot be told later.
+4. Verify with `listPageNews` and give the user its `public_url`.
+
+`updatePageNews` with `top_until: null` takes it off the top now and keeps it
+in the history; a later time keeps it up longer. `deletePageNews` removes it
+for good, but emails that went out stay sent: confirm by title first. To
+correct a mistake, delete it and post it again. A page holds up to 200; then
+`postPageNews` answers 409 `news_limit_reached`.
+
+An `announcement` is different: a line in the header that is part of the
+page's design and leaves nothing in the history. While news stands at the top,
+it takes the announcement's place.
 
 ## Arrange metrics and groups
 
@@ -109,6 +153,9 @@ remove the page from the config document.
 - "Group the checks into API, Website and Data, in that order."
 - "Remove the password, the page can be public now."
 - "Hide the page from Google while we're testing."
+- "Use the Panel layout with the dark look."
+- "Post on the status page that API v1 ends on 1 March, for two weeks."
 
-Guides: https://docs.use.observer/docs/guides/theme-customization and
+Guides: https://docs.use.observer/docs/guides/theme-customization,
+https://docs.use.observer/docs/guides/page-news and
 https://docs.use.observer/docs/guides/search-engine-settings

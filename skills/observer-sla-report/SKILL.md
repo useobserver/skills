@@ -11,11 +11,12 @@ attainment per line, met or missed, and any calculated credit. Statements are
 hashed and can be signed. SLA Ledger is on the Pro plan and above.
 
 Needs: `read:sla` (statements), `read:incidents` (incidents and evidence),
-`read:audit` (audit log, Business and up), `read:slos`. `read:sla` and
-`read:audit` are not in the default connect preset; on a scope error, ask the
-user to add them. A 403 `feature_locked` means the plan has no SLA Ledger (or
-no audit log, or no evidence export): say so and do not retry. A 503
-`unavailable` means statements are not available yet.
+`read:audit` (audit log, Business and up), `read:slos`. A key from the device
+flow has neither `read:sla` nor `read:audit`, and an OAuth sign-in leaves out
+`read:audit`; on a scope error, ask the user to add them. A 403
+`feature_locked` means the plan has no SLA Ledger (or no audit log, or no
+evidence export): say so and do not retry. A 503 `unavailable` means
+statements are not available yet.
 
 Everything here is read-only. Never change data to improve a number.
 

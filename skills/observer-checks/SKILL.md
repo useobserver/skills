@@ -1,6 +1,6 @@
 ---
 name: observer-checks
-description: Designs, tests and changes individual Observer checks (metrics). Picks the source_type (http, tcp, dns, icmp, tls_cert, grpc, websocket, database, prometheus, otlp, cloudwatch, loki, elasticsearch, host, custom, heartbeat, manual, alert, third_party), fills source_config from the per-type reference, keeps secrets as env var references on the agent host, runs testProbe, and sets thresholds in the reported unit with strict operators. Use when the user says "add a check for", "monitor this URL", "watch our Postgres queue depth", "alert when the cert expires in 14 days", "what thresholds should I use", "make this check less noisy", or "change the interval". For first-time setup use observer-setup; for a metric that shows no data use observer-no-data; for cron job pings use observer-heartbeats; for managing a whole config file in git use observer-config-as-code.
+description: Designs, tests and changes individual Observer checks (metrics). Picks the source_type (http, tcp, dns, icmp, tls_cert, domain_expiry, grpc, websocket, database, prometheus, otlp, cloudwatch, loki, elasticsearch, host, custom, heartbeat, manual, alert, third_party), fills source_config from the per-type reference, keeps secrets as env var references on the agent host, runs testProbe, and sets thresholds in the reported unit with strict operators. Use when the user says "add a check for", "monitor this URL", "watch our Postgres queue depth", "alert when the cert expires in 14 days", "warn us before our domain name runs out", "what thresholds should I use", "make this check less noisy", or "change the interval". For first-time setup use observer-setup; for a metric that shows no data use observer-no-data; for cron job pings use observer-heartbeats; for managing a whole config file in git use observer-config-as-code.
 license: ISC
 ---
 
@@ -20,6 +20,7 @@ with `testProbe` (`write:metrics` or `write:config`).
 | A name resolving, or resolving to a value | [dns](references/dns.md) | ms |
 | Reachability, latency or packet loss of a host | [icmp](references/icmp.md) | ms, %, or 1/0 |
 | Days until a TLS certificate expires | [tls_cert](references/tls_cert.md) | days |
+| Days until a domain name's registration runs out | [domain_expiry](references/domain_expiry.md) | days |
 | A gRPC service's health | [grpc](references/grpc.md) | 1/0 or ms |
 | A WebSocket endpoint | [websocket](references/websocket.md) | ms or 1/0 |
 | A number from a SQL, Redis or MongoDB query | [database](references/database.md) | as queried |
@@ -37,6 +38,12 @@ with `testProbe` (`write:metrics` or `write:config`).
 
 Read the reference for the chosen type before writing `source_config`. The
 references are generated from the same schemas Observer validates with.
+
+An expiring certificate (`tls_cert`) and an expiring domain name
+(`domain_expiry`) are different dates, renewed in different places. When it
+isn't clear which one the user means, ask. `domain_expiry`
+needs agent 1.11.0 or newer (`listAgents` shows each agent's `version`); an
+older one fails the test with `unsupported_source_type`.
 
 ### Hosted checks
 
@@ -97,8 +104,8 @@ tested.
 ## 4. Set thresholds
 
 - Thresholds are in the unit `testProbe` reported. For http that is
-  milliseconds, for tls_cert days, for a query result whatever the query
-  returns.
+  milliseconds, for tls_cert and domain_expiry days, for a query result
+  whatever the query returns.
 - Operators are strict: `over` is `>`, `under` is `<`, `equal` is `=`.
 - Evaluation per sample: healthy rule matches, then healthy; else unhealthy
   rule matches, then unhealthy; else degraded. The band between the two
@@ -149,8 +156,10 @@ If it fails: a 422 lists each field path; a source error after creation is
 
 - "Add a check that our checkout API answers in under 300 ms."
 - "Alert when the certificate on api.example.com has less than 14 days left."
+- "Tell us a month before example.com has to be renewed."
 - "Watch the number of failed jobs in Postgres."
 - "This check flaps every night; calm it down."
 
 Concepts: https://docs.use.observer/docs/concepts/thresholds-and-dwell and
-https://docs.use.observer/docs/reference/threshold-operators
+https://docs.use.observer/docs/reference/threshold-operators. Domain names:
+https://docs.use.observer/agent/guides/domain-expiry-probes

@@ -35,6 +35,15 @@ https://docs.use.observer/agent/reference/reason-codes
 | `ERR_TLS_CERT_ALTNAME_INVALID` | The certificate does not cover the hostname | Use the right hostname or fix the certificate |
 | `mtls_ref_missing` | An mTLS env var named in the config is not set on the agent | Export it and restart the agent |
 
+## Domain name expiry
+
+| Code | Meaning | Fix |
+|---|---|---|
+| `domain_not_found` | The registry does not know this name | Check the spelling of `domain` |
+| `domain_expiry_unpublished` | The registry does not publish the date, as for `.de`, `.nl`, `.eu`, `.ch` and `.es` | Nothing to fix: the check cannot work for this name. Use the registrar's own reminder |
+| `domain_lookup_rate_limited` | The registry had too many questions from the agent's address | Wait: the agent asks again after 15 minutes |
+| `domain_lookup_failed` | The registry could not be reached, or its answer could not be read | The agent asks again after 15 minutes. If it stays, allow HTTPS to `data.iana.org` and the registry, and TCP port 43 for endings without RDAP |
+
 ## Secrets referenced from the agent host
 
 | Code | Meaning | Fix |
