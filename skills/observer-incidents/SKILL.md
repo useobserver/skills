@@ -12,7 +12,7 @@ history on the day it was posted. Published incidents notify the page's
 subscribers. Treat every publish, message and resolve as customer-visible.
 
 Needs: `read:incidents`; writes need `write:incidents`. A client that signed
-in with OAuth has it unless the user unticked it; a key from the device flow
+in with OAuth has it unless the user switched it off; a key from the device flow
 does not. On a scope error, do not retry: the user approves the scope through
 OAuth step-up or creates a key with it under Developers > API keys.
 

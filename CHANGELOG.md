@@ -18,7 +18,7 @@ installed the plugin, update it; there is nothing else to change.
 
 ### Corrected
 
-- Signing in with OAuth now asks for every permission the tools use, except the audit log, and you untick what the assistant should leave alone. The README and six skills still said that incidents and maintenance needed an extra step. The key from the device flow is as narrow as before.
+- Signing in with OAuth now asks for every permission the tools use, except the audit log, and you switch off what the assistant should leave alone. The README and six skills still said that incidents and maintenance needed an extra step. The key from the device flow is as narrow as before.
 - A running maintenance window can be made longer in the console. The skill said it could not be changed at all.
 - An example asked for a "midnight" theme, which never existed.
 - The tool list matches the server again (57 tools).

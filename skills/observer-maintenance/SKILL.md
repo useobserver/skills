@@ -11,9 +11,9 @@ status page as maintenance, distinct from an outage. It does not silence
 metrics or other incidents.
 
 Needs: `read:maintenances` and `write:maintenances`. A client that signed in
-with OAuth has both, unless the user unticked `write:maintenances`; a key from
-the device flow has neither. On a scope error, ask the user to add them (OAuth
-step-up or a key under Developers > API keys). Do not retry.
+with OAuth has both, unless the user switched off `write:maintenances`; a key
+from the device flow has neither. On a scope error, ask the user to add them
+(OAuth step-up or a key under Developers > API keys). Do not retry.
 
 ## Workflow
 

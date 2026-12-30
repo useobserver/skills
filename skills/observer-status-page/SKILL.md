@@ -14,7 +14,7 @@ change them).
 
 Needs: `read:config`; changes need `write:config`. News needs `read:incidents`
 to read and `write:incidents` to post, because visitors see it. A client that
-signed in with OAuth has both, unless the user unticked `write:incidents`; a
+signed in with OAuth has both, unless the user switched off `write:incidents`; a
 key from the device flow cannot post. On a scope error, ask the user to add
 it. Do not retry.
 

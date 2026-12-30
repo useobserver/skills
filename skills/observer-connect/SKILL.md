@@ -42,9 +42,9 @@ or keys beyond what a step below says.
    approval page (in Claude Code, run `/mcp` and pick `observer`, or run
    `claude mcp login observer` from the shell).
    They sign in or sign up, choose the organization, review what the client
-   may do and select Approve. The page lists every permission to change
-   something, says which ones their customers would notice, and lets them untick
-   any of them. Only an organization owner can approve.
+   may do and select Allow (Approve in the old console). The page lists what the
+   client could change, says what their customers would notice, and lets them
+   switch off any of it. Only an organization owner can approve.
 3. Verify: call `getMe` and report the organization, plan and scopes.
 
 If it fails:
@@ -137,7 +137,7 @@ user must also connect the full endpoint.
 The first row covers setup, config as code, agents and reading status. The
 device flow leaves out the rest on purpose, because it acts on public pages or
 customers. In an OAuth sign-in the user sees it all in the browser and can
-untick any scope that changes something. `getMe` lists what the connection
+switch off any scope that changes something. `getMe` lists what the connection
 has.
 
 A connection keeps the scopes it was given, so an older OAuth connection may

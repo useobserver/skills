@@ -134,8 +134,8 @@ that from the client config. Per-client examples:
 ## Scopes and plans
 
 Signing in with OAuth asks for every scope the tools use, except the audit log.
-The approval page says what your customers would notice, and you can untick
-anything that changes something. The device flow gives a key that covers setup
+The approval page says what your customers would notice, and you can switch
+off anything that changes something. The device flow gives a key that covers setup
 and reading only: `read:config`, `write:config`, `read:agents`, `write:agents`,
 `read:services`, `read:metrics`, `read:slos`, `read:incidents`. What reaches
 customers is left out of that key on purpose.
