@@ -121,6 +121,12 @@ for (const name of skillNames) {
   for (const key of Object.keys(data)) if (!ALLOWED_KEYS.has(key)) err(file, `unknown frontmatter key "${key}"`);
   if (data.name !== name) err(file, `name "${data.name}" must equal the folder name "${name}"`);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name) || name.length > 64) err(file, "folder name must be kebab-case, at most 64 characters");
+  // Our own reader is lenient. A strict YAML parser (`npx skills add` uses one)
+  // refuses an unquoted value with ": " or " #" in it, and leaves the skill out.
+  for (const line of text.slice(0, text.length - body.length).split("\n")) {
+    const value = line.match(/^[a-z-]+: +(?!["'|>])(.*)$/)?.[1];
+    if (value && /: |:$| #/.test(value)) err(file, `frontmatter "${line.slice(0, 20)}..." has ": " or " #" in an unquoted value; reword it`);
+  }
   if (!data.description) err(file, "description is required");
   else {
     if (data.description.length > MAX_DESCRIPTION) err(file, `description is ${data.description.length} characters (max ${MAX_DESCRIPTION})`);
