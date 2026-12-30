@@ -5,8 +5,9 @@
 around an incident's window. They are matched by timing only and never shown
 as a cause.
 
-Scope: `write:change_events`. It is not in the default connect preset; the
-user creates a key with it under Developers > API keys.
+Scope: `write:change_events`. A client that signed in with OAuth has it unless
+the user switched it off; a key from the device flow does not have it. For CI
+the user creates a key with it under Developers > API keys.
 
 ## Fields
 

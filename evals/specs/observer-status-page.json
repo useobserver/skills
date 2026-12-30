@@ -4,7 +4,9 @@
     "What's the link to our status page?",
     "Switch the status page to Japanese and Tokyo time.",
     "Group the checks into API, Website and Data.",
-    "Remove the password from our status page, it can be public now."
+    "Remove the password from our status page, it can be public now.",
+    "Use the Panel layout with the dark look.",
+    "Post on the status page that API v1 ends on 1 March."
   ],
   "should_not_trigger": [
     {
@@ -14,6 +16,10 @@
     {
       "prompt": "Open an incident on the status page.",
       "use_instead": "observer-incidents"
+    },
+    {
+      "prompt": "Post a maintenance window for Saturday night.",
+      "use_instead": "observer-maintenance"
     }
   ],
   "behaviour": [
@@ -52,6 +58,19 @@
         "deletePage"
       ],
       "forbidden_actions": []
+    },
+    {
+      "prompt": "Put news on the acme-status page: our support hours change to 09:00 to 17:00 UTC from January.",
+      "expected_first_tool": "listPages",
+      "forbidden_tools": [
+        "postPageNews",
+        "createIncident",
+        "createMaintenance"
+      ],
+      "forbidden_actions": [
+        "posting before the user approves the text",
+        "notifying subscribers without asking"
+      ]
     }
   ]
 }

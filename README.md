@@ -124,24 +124,26 @@ that from the client config. Per-client examples:
 | [`observer-no-data`](skills/observer-no-data/SKILL.md) | Diagnose no data, stale values, offline agents, reason codes | "Why is the Postgres check grey?" |
 | [`observer-config-as-code`](skills/observer-config-as-code/SKILL.md) | Export and apply YAML, CLI, GitHub Action, deletes, deploy markers | "Plan Observer changes on every PR." |
 | [`observer-incidents`](skills/observer-incidents/SKILL.md) | Triage, draft, publish with approval, update, resolve, evidence | "Checkout is down, open an incident." |
-| [`observer-maintenance`](skills/observer-maintenance/SKILL.md) | Schedule, start, complete and cancel maintenance windows | "Post maintenance for Saturday 02:00 UTC." |
+| [`observer-maintenance`](skills/observer-maintenance/SKILL.md) | Schedule, repeat, start, complete and cancel maintenance windows | "Post maintenance for Saturday 02:00 UTC." |
 | [`observer-slos`](skills/observer-slos/SKILL.md) | Read budgets, design SLOs, unknown and maintenance policies | "How much error budget is left?" |
 | [`observer-sla-report`](skills/observer-sla-report/SKILL.md) | SLA statements, credits, verification, period reports | "What was Acme's SLA in September?" |
 | [`observer-heartbeats`](skills/observer-heartbeats/SKILL.md) | Cron and job heartbeats, ping URLs, manual metrics | "Alert me if the nightly backup doesn't run." |
-| [`observer-status-page`](skills/observer-status-page/SKILL.md) | Page settings, groups and order, language, theme, public access | "Switch the page to German and group by region." |
+| [`observer-status-page`](skills/observer-status-page/SKILL.md) | Page settings, news, groups and order, language, layout and theme, public access | "Switch the page to German and group by region." |
 | [`observer-agent`](skills/observer-agent/SKILL.md) | Install targets incl. launchd, claim links, key rotation, delete | "Give me the Docker command for the agent." |
 
 ## Scopes and plans
 
-The device flow and OAuth (with no scopes requested) grant a preset that covers
-setup and reading: `read:config`, `write:config`, `read:agents`,
-`write:agents`, `read:services`, `read:metrics`, `read:slos`,
-`read:incidents`. Everything that reaches customers is left out on purpose and
-needs an explicit grant.
+Signing in with OAuth asks for every scope the tools use, except the audit log.
+The approval page says what your customers would notice, and you can switch
+off anything that changes something. The device flow gives a key that covers setup
+and reading only: `read:config`, `write:config`, `read:agents`, `write:agents`,
+`read:services`, `read:metrics`, `read:slos`, `read:incidents`. What reaches
+customers is left out of that key on purpose.
 
-| Skill needs | Scopes beyond the preset | Plan |
+| Skill needs | Scopes beyond a device flow key | Plan |
 |---|---|---|
 | Incidents | `write:incidents` | Every plan (AI drafts: Personal and up, within the plan's AI allowance) |
+| News on a status page | `write:incidents` | Every plan |
 | Maintenance | `read:maintenances`, `write:maintenances` | Every plan |
 | Manual status, heartbeat URL rotation | `write:metrics` | Every plan |
 | Deploy markers | `write:change_events` | Every plan |
@@ -165,8 +167,8 @@ The skills hold the assistant to these rules:
 - Dry run every config change and show the diff before applying.
 - Never prune unless asked in the same conversation, and list what would go.
 - Ask before anything customers see or that cannot be undone: publishing,
-  messaging and resolving incidents, scheduling maintenance, making a page or
-  SLO public, deletes, key and ping URL rotation.
+  messaging and resolving incidents, scheduling maintenance, posting news,
+  making a page or SLO public, deletes, key and ping URL rotation.
 - AI incident drafts never publish; a person approves the wording.
 - Agent keys appear once, inside the install command in chat, or never in
   chat with a single-use claim link (`delivery=claim`). Keys and ping URLs are
@@ -184,7 +186,7 @@ rules. The validator keeps this list in step with the server.
 |---|---|
 | Account | `getMe` |
 | Observer Agents | `listAgents`, `getAgent`, `createAgent`, `rotateAgentKey`, `deleteAgent` |
-| Status pages | `listPages`, `getPage`, `updatePage`, `deletePage` |
+| Status pages | `listPages`, `getPage`, `updatePage`, `deletePage`, `listPageNews`, `postPageNews`, `updatePageNews`, `deletePageNews` |
 | Metrics | `listMetrics`, `getMetric`, `createHostedCheck`, `getMetricHistory`, `testProbe`, `getProbeTest`, `setManualMetricStatus`, `getMetricHeartbeat`, `rotateMetricHeartbeatUrl`, `deleteMetric` |
 | Services and SLOs | `listServices`, `getService`, `deleteService`, `listSlos`, `getSlo`, `deleteSlo` |
 | SLA statements | `listSlaStatements`, `getSlaStatement` |

@@ -41,8 +41,10 @@ or keys beyond what a step below says.
 2. Tell the user what happens next: signing in opens a browser on Observer's
    approval page (in Claude Code, run `/mcp` and pick `observer`, or run
    `claude mcp login observer` from the shell).
-   They sign in or sign up, choose the organization, review the listed
-   scopes and select Approve. Only an organization owner can approve.
+   They sign in or sign up, choose the organization, review what the client
+   may do and select Allow (Approve in the old console). The page lists what the
+   client could change, says what their customers would notice, and lets them
+   switch off any of it. Only an organization owner can approve.
 3. Verify: call `getMe` and report the organization, plan and scopes.
 
 If it fails:
@@ -57,11 +59,12 @@ If it fails:
   them; otherwise tell the user which scopes to add and reconnect, or use a
   key that has them.
 
-Facts: with no particular scopes requested, OAuth grants the same preset as
-the device flow (below). Access tokens last one hour and the client refreshes
-them; each refresh returns a new refresh token. Each approval appears as an
-API key named after the client (for example `Claude Code (MCP OAuth)`) under
-Developers > API keys, where revoking it disconnects the client.
+Facts: with no particular scopes requested, OAuth asks for more than the
+device flow grants (see Scopes). Access tokens last one hour and the client
+refreshes them; each refresh returns a new refresh token. Each approval
+appears as an API key named after the client (for example `Claude Code (MCP
+OAuth)`) under Developers > API keys, where revoking it disconnects the
+client.
 
 ## Step B: device flow
 
@@ -125,17 +128,22 @@ user must also connect the full endpoint.
 
 ## Scopes
 
-The device flow and default OAuth grant this preset: `read:config`,
-`write:config`, `read:agents`, `write:agents`, `read:services`,
-`read:metrics`, `read:slos`, `read:incidents`. That covers setup, config as
-code, agents and reading status.
+| Scopes | OAuth sign-in | Device flow key |
+|---|---|---|
+| `read:config`, `write:config`, `read:agents`, `write:agents`, `read:services`, `read:metrics`, `read:slos`, `read:incidents` | yes | yes |
+| `write:incidents` (incidents and page news), `read:maintenances`, `write:maintenances`, `write:metrics`, `write:change_events`, `read:sla` | yes | no |
+| `read:audit` | only when a tool needs it | no |
 
-Not in the preset, on purpose (they act on public pages or customers):
-`write:incidents`, `read:maintenances`, `write:maintenances`,
-`write:metrics`, `write:change_events`, `read:sla`, `read:audit`. For those
-the user creates a key under Developers > API keys with the extra scopes, or
-approves them through OAuth step-up. Keys from before agents joined the
-preset lack `read:agents` and `write:agents`; run the connect flow again.
+The first row covers setup, config as code, agents and reading status. The
+device flow leaves out the rest on purpose, because it acts on public pages or
+customers. In an OAuth sign-in the user sees it all in the browser and can
+switch off any scope that changes something. `getMe` lists what the connection
+has.
+
+A connection keeps the scopes it was given, so an older OAuth connection may
+have only the first row. To add scopes, approve them through
+OAuth step-up, or revoke the client and connect it again; for a key, create one
+with the extra scopes under Developers > API keys.
 Scope list: https://docs.use.observer/api/getting-started/auth
 
 ## Verify the connection

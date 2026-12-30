@@ -35,11 +35,12 @@ files, the Observer CLI.
 | Understand a metric showing no data, grey, stale or stuck | `observer-no-data` |
 | Keep config in git, export or apply YAML, CI, deploy markers | `observer-config-as-code` |
 | Open, update or resolve an incident, read its impact, export evidence | `observer-incidents` |
-| Schedule or run a maintenance window | `observer-maintenance` |
+| Schedule or run a maintenance window, once or repeating | `observer-maintenance` |
 | Read or design SLOs and error budgets | `observer-slos` |
 | Report SLA attainment, credits, signed statements | `observer-sla-report` |
 | Monitor cron jobs and scheduled work with ping URLs | `observer-heartbeats` |
 | Change a status page's look, groups, language or access | `observer-status-page` |
+| Post news on a status page that is not an incident or planned work | `observer-status-page` |
 | Install, check, rotate or delete Observer Agents | `observer-agent` |
 
 For a quick question, answer it here with read tools:
@@ -66,7 +67,8 @@ For a quick question, answer it here with read tools:
    already approved this exact change.
 4. **Confirm before anything destructive or customer-visible.** Ask first
    before: publishing or resolving an incident, posting a customer update,
-   scheduling a maintenance window (it publishes and notifies subscribers),
+   scheduling a maintenance window (it publishes and notifies subscribers; a
+   repeating one does so again each time), posting or deleting page news,
    making a page or SLO public, deleting anything, rotating a key that a
    running agent uses, rotating a heartbeat URL, and applying with `prune`.
 5. **Secrets stay out of files and logs.** Agent keys (`obs_live_`), API keys

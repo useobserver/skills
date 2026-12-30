@@ -63,7 +63,9 @@ items suspended for being over a plan limit.
   pruned. A reference matching nothing fails validation.
 - **SLOs live under `services[].slos`.** A top-level `slos`, `incidents` or
   `maintenances` key is ignored and reported in `warnings`, which never block
-  an apply. Relay warnings to the user.
+  an apply. Relay warnings to the user. Incidents, maintenance windows and page
+  news are events, not config: use `observer-incidents`,
+  `observer-maintenance` and `observer-status-page`.
 - **Pages** keep per-metric console settings (public label, uptime bar). The
   document controls which metrics show, their group and order, and any page
   settings it names. See `observer-status-page`.
@@ -114,7 +116,7 @@ the CI secret store.
 
 ## Deploy markers
 
-`createChangeEvent` (`write:change_events`, not in the default preset)
+`createChangeEvent` (`write:change_events`, not on a key from the device flow)
 records a deploy, commit or release so incident impact lists changes around
 an incident's window. Changes are matched by timing only; they never prove a
 cause. Fields and a CI step: [references/change-events.md](references/change-events.md).

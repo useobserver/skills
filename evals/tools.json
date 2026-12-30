@@ -1,6 +1,6 @@
 {
   "source": "apps/observer-mcp/generated/tools.ts",
-  "count": 53,
+  "count": 57,
   "tools": [
     {
       "name": "addIncidentNote",
@@ -205,6 +205,21 @@
         "write:config"
       ],
       "summary": "Delete a config-managed page by id or config_key",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "deletePageNews",
+      "method": "DELETE",
+      "path": "/pages/{id}/news/{news_id}",
+      "scopes": [
+        "write:incidents"
+      ],
+      "summary": "Delete a news post",
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
@@ -587,6 +602,21 @@
       }
     },
     {
+      "name": "listPageNews",
+      "method": "GET",
+      "path": "/pages/{id}/news",
+      "scopes": [
+        "read:incidents"
+      ],
+      "summary": "List the news on a status page",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "listPages",
       "method": "GET",
       "path": "/pages",
@@ -668,12 +698,27 @@
       "scopes": [
         "write:maintenances"
       ],
-      "summary": "Edit maintenance (only allowed before actual_start_at is set)",
+      "summary": "Edit maintenance (only allowed before actual_start_at is set), or end its repeats",
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false
+      }
+    },
+    {
+      "name": "postPageNews",
+      "method": "POST",
+      "path": "/pages/{id}/news",
+      "scopes": [
+        "write:incidents"
+      ],
+      "summary": "Post news on a status page",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
       }
     },
     {
@@ -793,6 +838,21 @@
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "updatePageNews",
+      "method": "PATCH",
+      "path": "/pages/{id}/news/{news_id}",
+      "scopes": [
+        "write:incidents"
+      ],
+      "summary": "Take news off the top of the page, or say until when it stands there",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false
       }

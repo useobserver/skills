@@ -4,6 +4,25 @@ All notable changes to the Observer skills and plugin. Versions follow
 semantic versioning. The version here matches `.claude-plugin/plugin.json`,
 `plugin.json` and `gemini-extension.json`.
 
+## [2.3.0] - 2026-12-30
+
+Your assistant now knows what Observer released at the end of December. If you
+installed the plugin, update it; there is nothing else to change.
+
+### New things to ask for
+
+- "Warn us before our domain name runs out." `observer-checks` knows the `domain_expiry` check, which counts the days until a registration ends. It needs Observer Agent 1.11.0 or newer. The skill also says which country endings don't publish the date, and `observer-no-data` explains the four new reason codes.
+- "We patch every first Sunday of the month." `observer-maintenance` makes a window repeat every week, two weeks or month, leaves out a single one, and ends the series. It asks which you mean when you cancel one that repeats.
+- "Tell our customers the old API ends in March." `observer-status-page` posts news on a page: something visitors should know that is neither an incident nor planned work. It shows you the text first and only emails subscribers if you say so.
+- "Use the Panel layout." The new layout and its dark and light presets are in `observer-status-page`, with the full list of presets and the settings for the announcement, support link, intro and clock.
+
+### Corrected
+
+- Signing in with OAuth now asks for every permission the tools use, except the audit log, and you switch off what the assistant should leave alone. The README and six skills still said that incidents and maintenance needed an extra step. The key from the device flow is as narrow as before.
+- A running maintenance window can be made longer in the console. The skill said it could not be changed at all.
+- An example asked for a "midnight" theme, which never existed.
+- The tool list matches the server again (57 tools).
+
 ## [2.2.0] - 2026-12-03
 
 - `observer-checks` covers third-party checks (`source_type: third_party`), which follow the status a provider reports on its own status page. They are experimental and the skill says so. A new generated reference, `references/third_party.md`, lists the fields.

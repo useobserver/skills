@@ -1,6 +1,6 @@
 ---
 name: observer-incidents
-description: Runs the Observer incident lifecycle on a status page. Triages what is failing, drafts an incident from a failing metric or from scratch, publishes only after the user approves the wording, posts updates, resolves, deletes, and keeps findings in internal notes. Grounds every statement in getIncidentImpact (measured window, affected services and customers, SLO burn, nearby changes by timing only), uses AI drafts that never publish, and exports signed incident evidence (Business plan). Use when the user says "we're down", "open an incident", "post an update on the status page", "tell customers it's fixed", "what was the impact of yesterday's outage", "write the incident update", "attach these findings to the incident", or "export evidence for the regulator". For planned work use observer-maintenance; for a metric that is only grey or no_data use observer-no-data; for monthly SLA numbers use observer-sla-report.
+description: Runs the Observer incident lifecycle on a status page. Triages what is failing, drafts an incident from a failing metric or from scratch, publishes only after the user approves the wording, posts updates, resolves, deletes, and keeps findings in internal notes. Grounds every statement in getIncidentImpact (measured window, affected services and customers, SLO burn, nearby changes by timing only), uses AI drafts that never publish, and exports signed incident evidence (Business plan). Use when the user says "we're down", "open an incident", "post an update on the status page", "tell customers it's fixed", "what was the impact of yesterday's outage", "write the incident update", "attach these findings to the incident", or "export evidence for the regulator". For planned work use observer-maintenance; for news that is not a problem use observer-status-page; for a metric that is only grey or no_data use observer-no-data; for monthly SLA numbers use observer-sla-report.
 license: ISC
 ---
 
@@ -11,10 +11,10 @@ headline worse than the metrics say, never better, and it annotates the
 history on the day it was posted. Published incidents notify the page's
 subscribers. Treat every publish, message and resolve as customer-visible.
 
-Needs: `read:incidents`; writes need `write:incidents`, which the default
-connect preset does not include. On a scope error, do not retry: the user
-approves the scope through OAuth step-up or creates a key with it under
-Developers > API keys.
+Needs: `read:incidents`; writes need `write:incidents`. A client that signed
+in with OAuth has it unless the user switched it off; a key from the device flow
+does not. On a scope error, do not retry: the user approves the scope through
+OAuth step-up or creates a key with it under Developers > API keys.
 
 ## Triage first
 

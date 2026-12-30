@@ -14,7 +14,7 @@ relay (agent 1.6.0 or later).
 
 Needs: `write:config` to create it; `read:metrics` to read it. The ping URL is
 only returned to keys that also hold `write:metrics` or `write:config`.
-Rotating needs `write:metrics`, which is not in the default preset.
+Rotating needs `write:metrics`, which a key from the device flow does not have.
 
 ## The ping URL is a credential
 
