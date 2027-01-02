@@ -36,6 +36,8 @@ mkdirSync(outDir, { recursive: true });
 
 // Types that never run on an Observer Agent.
 const AGENTLESS = new Set(["heartbeat", "manual", "alert", "third_party"]);
+// Types that run without an agent, or on one when the metric names it.
+const AGENT_OPTIONAL = new Set(["domain_expiry"]);
 // Types whose status does not come from thresholds you write.
 const NO_THRESHOLDS = new Set(["heartbeat", "manual", "alert", "third_party"]);
 // mtls_http: deprecated alias, documented inside http.md instead of its own
@@ -103,21 +105,21 @@ const NOTES: Record<string, Note> = {
     summary: "Connects with TLS and reports the days until the certificate expires.",
     rules: [
       "`warn_days` must be at least `critical_days`.",
-      "Thresholds still decide status: for example healthy `over` 30, unhealthy `under` 7.",
+      "Thresholds still decide status. To start from: healthy `over` 10, unhealthy `under` 7. Certificates live shorter and shorter and renew by themselves with 15 to 30 days left, so `over` 30 reads as degraded before every renewal. For a certificate somebody renews by hand, healthy `over` 30.",
     ],
     example: { host: "api.example.com", port: 443 },
   },
   domain_expiry: {
     title: "Domain name expiry",
-    summary: "Asks the registry when a domain name's registration runs out and reports the days left. Needs Observer Agent 1.11.0 or newer.",
+    summary: "Asks the registry when a domain name's registration runs out and reports the days left. Observer asks by itself; an agent that is to ask must be 1.11.0 or newer.",
     rules: [
       "This is the registration of the name, renewed at a registrar. For the certificate of a server use `tls_cert`.",
-      "`domain` can be a host such as `status.example.com`: the agent then asks about the name it belongs to.",
+      "`domain` can be a host such as `status.example.com`: the question is then about the name it belongs to.",
       "Thresholds to start from: healthy `over` 30, unhealthy `under` 7.",
-      "The agent keeps an answer for 12 hours whatever the interval, and asks again 15 minutes after a failure. While a registry can't be reached, the last date it gave counts for up to a week.",
+      "An answer is kept for 12 hours whatever the interval, and a failed question is asked again after 15 minutes. While a registry can't be reached, the last date it gave counts for up to a week.",
       "Some endings don't publish the date, `.de`, `.nl`, `.eu`, `.ch` and `.es` among them: the check has no data with the reason `domain_expiry_unpublished`. Run `testProbe` before you create it, and point the user to their registrar's reminder instead.",
       "`.it` and `.jp` names renew by themselves and the registry moves the date afterwards (the day after for `.jp`, up to 15 days later for `.it`), so the check reaches 0 once a year even when all is well. Say so when you create one.",
-      "The agent's network must allow HTTPS to `data.iana.org` and the registry, and TCP port 43 to `whois.iana.org` and the registry for endings without RDAP.",
+      "If an agent asks, its network must allow HTTPS to `data.iana.org` and the registry, and TCP port 43 to `whois.iana.org` and the registry for endings without RDAP.",
     ],
     example: { domain: "example.com" },
   },
@@ -233,7 +235,7 @@ const NOTES: Record<string, Note> = {
     rules: [
       "Must not name an `agent` or `agent_id`. Thresholds are derived (healthy `under` 1, unhealthy `over` 1) and a document's thresholds are ignored; `interval_agent_push` is fixed at 5.",
       "`provider` is the slug of a built-in provider, for example `github` or `stripe`. Leave it out for a page added by its URL.",
-      "`components` empty: the provider's overall status. Otherwise the worst state among the picked components, up to 50, matched by the provider's own `id`. The easiest way to get ids is to create the check in the console and read it back with `exportConfig`.",
+      "`components` empty: the provider's overall status. Otherwise the worst state among the picked components, up to 50, matched by the provider's own `id`. Take the ids, and the whole `source_config`, from `listThirdPartyComponents`; never guess one.",
       "`feed_url` is required for `platform: feed`. `page_id` is required for `status_io` (the Status.io page id), `statuspal` (the Statuspal subdomain) and `uptime_kuma` (the status page slug); for `cachet` it is `v2` or absent. `aws` and `oci` need at least one component; an `oci` id is `<region>/<service>`. `regions` applies to `gcp` only.",
       "Cannot back an SLO and cannot be a member of a service. A page's `metrics` may name one: it shows in the page's Third-party services section and never changes the page's status or uptime.",
       "An existing metric cannot switch into or out of `third_party`; create a new one under a new key.",
@@ -310,7 +312,7 @@ for (const type of pc.PROBE_TYPES as string[]) {
   lines.push("");
   lines.push(note.summary);
   lines.push("");
-  lines.push(`- Runs on: ${AGENTLESS.has(type) ? "Observer Cloud, no agent (do not set `agent`)" : "an Observer Agent (set the metric's `agent` to its name)"}`);
+  lines.push(`- Runs on: ${AGENTLESS.has(type) ? "Observer Cloud, no agent (do not set `agent`)" : AGENT_OPTIONAL.has(type) ? "Observer Cloud, no agent needed (leave `agent` out), or an Observer Agent when `agent` names one" : "an Observer Agent (set the metric's `agent` to its name)"}`);
   lines.push(`- Thresholds: ${NO_THRESHOLDS.has(type) ? "not used" : "required when the metric is created (all four fields)"}`);
   lines.push(`- testProbe: ${TESTABLE.includes(type) ? "supported" : "not supported"}`);
   lines.push("");
