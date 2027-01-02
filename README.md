@@ -19,11 +19,11 @@ would.
 
 The MCP server is `https://mcp.use.observer/mcp`. Sign-in is OAuth: your
 client opens a browser, an organization owner approves the scopes, and no key
-is pasted anywhere. A client connected this way works on every plan: on Free
-and Personal an organization's OAuth clients can make up to 500 requests a
-day and 30 a minute between them, and on Starter and up they share the plan's
-API quota. Connecting never starts a
-trial. API keys need Starter or above.
+is pasted anywhere. A client connected this way works on every plan: an
+organization's OAuth clients and its API key can make up to 500 requests a day
+and 30 a minute between them on Free, and 2,000 and 60 on Personal. On Starter
+and up they share the plan's API quota. Connecting never starts a trial. Free
+and Personal have one API key, Starter and up as many as you need.
 
 ### Claude Code (skills and MCP server in one plugin)
 
@@ -152,9 +152,8 @@ customers is left out of that key on purpose.
 | Audit log | `read:audit` | Business and Enterprise |
 | SLOs | none | Starter (3), Pro and up (unlimited) |
 
-"Every plan" means through an OAuth connection: on Free and Personal it is
-held to the 500 requests a day above. An API key with these scopes needs
-Starter or above.
+On Free and Personal, "every plan" is held to the requests a day above, for
+OAuth connections and the one API key together.
 
 Full scope list: https://docs.use.observer/api/getting-started/auth
 

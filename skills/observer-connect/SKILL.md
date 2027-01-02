@@ -9,10 +9,11 @@ license: ISC
 The Observer MCP server is at `https://mcp.use.observer/mcp`. It holds no data:
 each call goes to the Observer public API with the connection's OAuth token or
 API key, and the same scopes and plan rules apply. A client connected over
-OAuth works on every plan: on Free and Personal the organization's OAuth
-clients can make up to 500 requests a day and 30 a minute between them; on
-Starter and up they share the plan's API quota. An API key (steps B and C)
-needs Starter or above. Approving an OAuth connection never starts a trial.
+OAuth works on every plan: the organization's OAuth clients and its API key can
+make up to 500 requests a day and 30 a minute between them on Free, and 2,000
+and 60 on Personal; on Starter and up they share the plan's API quota. Free and
+Personal have one API key (steps B and C), Starter and up as many as needed.
+Approving an OAuth connection never starts a trial.
 
 Never ask the user for their password, and never copy, print or store tokens
 or keys beyond what a step below says.
@@ -52,8 +53,9 @@ If it fails:
 - Approval page says to ask an owner: the user is a member, not an owner.
   An owner must approve, or create a key for them.
 - A tool returns 429 `rate_limited`: the organization used its requests for
-  the minute or the UTC day. On Free and Personal that is 500 a day and 30 a
-  minute. The error says when to retry; wait, or the organization upgrades.
+  the minute or the UTC day. That is 500 a day and 30 a minute on Free, and
+  2,000 and 60 on Personal. The error says when to retry; wait, or the
+  organization upgrades.
 - A tool returns 403 `insufficient_scope`: the error names every missing
   scope. A client with step-up authorization reopens the approval page for
   them; otherwise tell the user which scopes to add and reconnect, or use a
@@ -81,12 +83,13 @@ The user approves one link and you receive a scoped `obs_pub_` key.
    Keep `device_code` to yourself: never print, log or show it.
 2. Show the user `user_code` and `verification_uri_complete` (open it in
    their browser if you can). They check the code matches, sign in or sign
-   up, and approve. Only an owner can approve. A key needs Starter or above.
-   On an organization on Free that has never had a trial, approving starts
-   its one 14-day Starter trial, with no card, and the approval page says
-   so; afterwards it returns to Free and nothing is deleted. On Personal, or
-   on Free after the trial, the page asks to upgrade instead: use OAuth
-   (step A), which works on every plan.
+   up, and approve. Only an owner can approve. Free and Personal have one
+   key, and this takes it. If it is in use on Free and the organization has
+   never had a trial, approving starts its one 14-day Starter trial, with no
+   card, and the approval page says so; afterwards it returns to Free, the
+   oldest key keeps working and nothing is deleted. If it is in use on
+   Personal, or on Free after the trial, the user revokes the key they have
+   or upgrades. OAuth (step A) needs no key and works on every plan.
 3. Poll every `interval` seconds (5):
 
    ```bash

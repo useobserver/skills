@@ -4,6 +4,14 @@ All notable changes to the Observer skills and plugin. Versions follow
 semantic versioning. The version here matches `.claude-plugin/plugin.json`,
 `plugin.json` and `gemini-extension.json`.
 
+## [2.4.1] - Unreleased
+
+The limits your assistant tells you about are the ones you have. Nothing to
+change when you update.
+
+- Personal has 2,000 requests a day and 60 a minute, four times as many as Free.
+- Free and Personal have one API key. The skills still said that a key needs Starter.
+
 ## [2.4.0] - 2027-01-02
 
 Your assistant can now take a new user from nothing to a watched website, a
