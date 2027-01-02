@@ -41,9 +41,10 @@ references are generated from the same schemas Observer validates with.
 
 An expiring certificate (`tls_cert`) and an expiring domain name
 (`domain_expiry`) are different dates, renewed in different places. When it
-isn't clear which one the user means, ask. `domain_expiry`
-needs agent 1.11.0 or newer (`listAgents` shows each agent's `version`); an
-older one fails the test with `unsupported_source_type`.
+isn't clear which one the user means, ask. `domain_expiry` needs no agent:
+leave `agent` out and Observer asks the registry itself. If the user wants an
+agent to ask, it must be 1.11.0 or newer (`listAgents` shows each agent's
+`version`); an older one fails the test with `unsupported_source_type`.
 
 ### Hosted checks
 
@@ -51,6 +52,7 @@ A public website or API can also be watched from Observer's own locations
 with `createHostedCheck` (`write:config`), with no agent. Hosted checks are
 an experimental feature; say so when you offer one. Through the API they are
 HTTP(S) checks of public URLs only, and the check goes on a status page.
+For a website, `related: true` also watches its certificate and domain name.
 Their interval and locations are changed in the console. `applyConfig` leaves
 hosted checks unchanged: it does not create, update or prune them, and a
 document entry that names one is reported as a warning. To remove one, call
@@ -63,7 +65,8 @@ below is about checks an agent runs.
 
 A `third_party` metric follows the status a provider reports on its own
 public status page. Third-party checks are an experimental feature; say so
-when you offer one. Observer reads the provider's feed itself: no agent, no
+when you offer one. `listThirdPartyProviders` finds the provider and
+`listThirdPartyComponents` its parts, with the `source_config` to use. Observer reads the provider's feed itself: no agent, no
 thresholds to set, and no `testProbe`. The value is the provider's claim,
 not a measurement, so a third-party check cannot back an SLO or join a
 service; on a status page it shows in its own section and never changes the

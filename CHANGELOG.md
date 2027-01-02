@@ -4,6 +4,26 @@ All notable changes to the Observer skills and plugin. Versions follow
 semantic versioning. The version here matches `.claude-plugin/plugin.json`,
 `plugin.json` and `gemini-extension.json`.
 
+## [2.4.0] - 2027-01-02
+
+Your assistant can now take a new user from nothing to a watched website, a
+status page that looks like it, and an email when something breaks. If you
+installed the plugin, update it; there is nothing else to change.
+
+### New things to ask for
+
+- "Email me when something breaks." `observer-setup` switches on email alerts for you or another member of your organization, and sends a test. Slack, PagerDuty and the other kinds are still added in the console, because they need a secret.
+- "Make the status page look like our website." `observer-status-page` takes the colours, type and icon from your website. A first page made by `observer-setup` has them from the start.
+- "Watch our website." `observer-setup` also watches the website's certificate and its domain name, so you know before they run out.
+- "I am new to Observer. What should I watch first?" It asks one question at a time and gives examples.
+
+### Corrected
+
+- A domain name check needs no agent any more: Observer asks the registry itself.
+- Certificate checks start at 10 days instead of 30. Certificates that renew by themselves do so with 15 to 30 days left, so 30 read as degraded before every renewal.
+- The ids for a third-party check come from `listThirdPartyComponents`, not from a detour through the console.
+- The tool list matches the server again (64 tools).
+
 ## [2.3.1] - 2026-12-30
 
 If you installed the skills with `npx skills add`, run it again: it left out

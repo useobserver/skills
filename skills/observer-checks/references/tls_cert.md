@@ -24,7 +24,7 @@ Connects with TLS and reports the days until the certificate expires.
 ## Rules
 
 - `warn_days` must be at least `critical_days`.
-- Thresholds still decide status: for example healthy `over` 30, unhealthy `under` 7.
+- Thresholds still decide status. To start from: healthy `over` 10, unhealthy `under` 7. Certificates live shorter and shorter and renew by themselves with 15 to 30 days left, so `over` 30 reads as degraded before every renewal. For a certificate somebody renews by hand, healthy `over` 30.
 
 ## Example
 

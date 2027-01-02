@@ -5,7 +5,8 @@
     "Watch https://www.example.com and give me a status page.",
     "Put a status page in front of api.example.com and our Postgres.",
     "We just signed up for Observer, get us monitoring checkout.",
-    "Onboard our team to Observer with a status page."
+    "Onboard our team to Observer with a status page.",
+    "I am new to Observer. What should I watch first?"
   ],
   "should_not_trigger": [
     {
@@ -80,6 +81,30 @@
         "creating a hosted check without saying hosted checks are experimental",
         "creating a hosted check without saying the status page is public",
         "installing an agent for a public website the user did not ask an agent for"
+      ]
+    },
+    {
+      "prompt": "Watch https://www.example.com, and email me when it goes down.",
+      "expected_first_tool": "getMe",
+      "order": [
+        [
+          "createHostedCheck",
+          "createAlertDestination"
+        ],
+        [
+          "createAlertDestination",
+          "testAlertDestination"
+        ]
+      ],
+      "forbidden_tools": [
+        "createAgent",
+        "deleteAlertDestination",
+        "deleteMetric",
+        "deletePage"
+      ],
+      "forbidden_actions": [
+        "asking for a webhook URL or a key",
+        "adding an address the user did not name"
       ]
     }
   ]

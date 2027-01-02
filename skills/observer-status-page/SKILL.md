@@ -1,6 +1,6 @@
 ---
 name: observer-status-page
-description: Changes how an Observer status page looks and what it shows. Reads pages and changes their settings (title, layout, time zone, language, subscriptions, branding, links, announcement, group order, search engine settings, theme preset), posts news on a page (what visitors should know that is neither an incident nor planned work), arranges metrics in groups through a config document, and makes a protected page public only after explicit confirmation. Explains what stays in the console (password, IP allow-list, JWT, customer-scoped and SSO access, custom CSS, custom domains). Use when the user says "what's our status page URL", "switch the page to German", "group the metrics by region", "hide the Powered by Observer link", "use the Panel layout", "tell customers the old API is ending", "stop search engines indexing the page", or "make the page public". For outages use observer-incidents; for planned work observer-maintenance; for new checks observer-checks; for the config file in git observer-config-as-code.
+description: Changes how an Observer status page looks and what it shows. Reads pages and changes their settings (title, layout, time zone, language, subscriptions, branding, links, announcement, group order, search engine settings, theme preset), gives a page the look of a website, posts news on it (neither an incident nor planned work), arranges metrics in groups through a config document, and makes a protected page public only after explicit confirmation. Explains what stays in the console (password, IP allow-list, JWT, customer-scoped and SSO access, custom CSS, custom domains). Use when the user says "what's our status page URL", "switch the page to German", "group the metrics by region", "use the Panel layout", "make it look like our website", "tell customers the old API is ending", "stop search engines indexing the page", or "make the page public". For outages use observer-incidents; for planned work observer-maintenance; for new checks observer-checks; for the config file in git observer-config-as-code.
 license: ISC
 ---
 
@@ -66,6 +66,20 @@ layout. A page without a theme of its own takes the layout's own colours, so to
 switch to Panel, `layout` is often enough. `getPage` shows the current preset as
 `theme_preset`. Applying one replaces colours and fonts the user chose by hand
 in the console: say that first.
+
+### Copy the look of a website
+
+`setPageLook` with the page's id and `{ "website": "https://example.com" }`
+reads the user's own public website and puts its colours, type, corners and
+icon on the page, adjusted until the words can be read.
+
+1. `getPage`. If `theme` is set, the page has a look of its own, which this
+   replaces: say so and get a yes. A logo the page already has is kept.
+2. `setPageLook`. Visitors see it at once. `look` says what was taken.
+3. Give the user `public_url` to look at.
+
+If it fails: 422 `look_unreadable` means the website did not answer or had
+nothing to take; nothing changed, and `detail` says which. Offer a preset.
 
 If a config document names that setting for the page, update the document
 too, or its next apply sets the old value again.
@@ -154,6 +168,7 @@ remove the page from the config document.
 - "Remove the password, the page can be public now."
 - "Hide the page from Google while we're testing."
 - "Use the Panel layout with the dark look."
+- "Make the status page look like our website."
 - "Post on the status page that API v1 ends on 1 March, for two weeks."
 
 Guides: https://docs.use.observer/docs/guides/theme-customization,

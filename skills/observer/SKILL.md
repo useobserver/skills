@@ -31,6 +31,7 @@ files, the Observer CLI.
 |---|---|
 | Connect a client, fix scopes, use the read-only endpoint | `observer-connect` |
 | Set Observer up from nothing (agent, checks, page) | `observer-setup` |
+| Get an email when something breaks, or see who gets alerts | `observer-setup` (step 3) |
 | Add, test or tune one check, choose a source type or thresholds | `observer-checks` |
 | Understand a metric showing no data, grey, stale or stuck | `observer-no-data` |
 | Keep config in git, export or apply YAML, CI, deploy markers | `observer-config-as-code` |
