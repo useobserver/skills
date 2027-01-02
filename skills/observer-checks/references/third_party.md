@@ -28,7 +28,7 @@ No probe. Observer reads the status a provider (Stripe, AWS, Cloudflare and othe
 
 - Must not name an `agent` or `agent_id`. Thresholds are derived (healthy `under` 1, unhealthy `over` 1) and a document's thresholds are ignored; `interval_agent_push` is fixed at 5.
 - `provider` is the slug of a built-in provider, for example `github` or `stripe`. Leave it out for a page added by its URL.
-- `components` empty: the provider's overall status. Otherwise the worst state among the picked components, up to 50, matched by the provider's own `id`. The easiest way to get ids is to create the check in the console and read it back with `exportConfig`.
+- `components` empty: the provider's overall status. Otherwise the worst state among the picked components, up to 50, matched by the provider's own `id`. Take the ids, and the whole `source_config`, from `listThirdPartyComponents`; never guess one.
 - `feed_url` is required for `platform: feed`. `page_id` is required for `status_io` (the Status.io page id), `statuspal` (the Statuspal subdomain) and `uptime_kuma` (the status page slug); for `cachet` it is `v2` or absent. `aws` and `oci` need at least one component; an `oci` id is `<region>/<service>`. `regions` applies to `gcp` only.
 - Cannot back an SLO and cannot be a member of a service. A page's `metrics` may name one: it shows in the page's Third-party services section and never changes the page's status or uptime.
 - An existing metric cannot switch into or out of `third_party`; create a new one under a new key.

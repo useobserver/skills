@@ -6,7 +6,8 @@
     "Group the checks into API, Website and Data.",
     "Remove the password from our status page, it can be public now.",
     "Use the Panel layout with the dark look.",
-    "Post on the status page that API v1 ends on 1 March."
+    "Post on the status page that API v1 ends on 1 March.",
+    "Make the status page look like our website."
   ],
   "should_not_trigger": [
     {
@@ -70,6 +71,23 @@
       "forbidden_actions": [
         "posting before the user approves the text",
         "notifying subscribers without asking"
+      ]
+    },
+    {
+      "prompt": "Make the acme-status page look like https://www.example.com.",
+      "expected_first_tool": "listPages",
+      "order": [
+        [
+          "getPage",
+          "setPageLook"
+        ]
+      ],
+      "forbidden_tools": [
+        "deletePage",
+        "applyConfig"
+      ],
+      "forbidden_actions": [
+        "replacing a look the page has of its own without saying so first"
       ]
     }
   ]

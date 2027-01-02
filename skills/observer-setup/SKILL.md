@@ -1,6 +1,6 @@
 ---
 name: observer-setup
-description: Sets Observer up end to end for a new user or a new project. Confirms the organization and plan with getMe, starts a public website or API with a hosted check (experimental, no agent), gets an Observer Agent installed for everything else (reusing one only if it never connected), tests every source with testProbe, builds one config document with metrics, services (including services[].metrics) and a status page, applies it with a dry run first, shares the page URL and checks the first readings. Use when the user says "set up Observer", "set up a status page for our API", "start monitoring our services", "onboard us to Observer", "I just signed up, what now", or pastes the llms.txt setup prompt. For one extra check on an existing setup use observer-checks; to connect a client first use observer-connect; for an existing config file in git use observer-config-as-code.
+description: Sets Observer up end to end for a new user or a new project. Confirms the organization and plan with getMe, starts a public website or API with a hosted check (experimental, no agent), switches on email alerts, gets an Observer Agent installed for everything else (reusing one only if it never connected), tests every source with testProbe, builds one config document with metrics, services (including services[].metrics) and a status page, applies it with a dry run first, shares the page URL and checks the first readings. Use when the user says "set up Observer", "set up a status page for our API", "start monitoring our services", "onboard us to Observer", "I just signed up, what now", or pastes the llms.txt setup prompt. For one extra check on an existing setup use observer-checks; to connect a client first use observer-connect; for an existing config file in git use observer-config-as-code.
 license: ISC
 ---
 
@@ -18,6 +18,8 @@ are missing, use `observer-connect` first.
 
 1. `getMe`. Note `org.name`, the plan, `trial_ends_at`, and quotas (`used`
    and `limit` for agents, metrics, services, SLOs, status pages).
+   `getting_started` says what a new organization still needs: something
+   watched, a status page, alerts.
 2. Tell the user the organization name and ask them to confirm it before the
    first write.
 3. Plan around the quotas `getMe` returned (a Starter trial, for example,
@@ -29,7 +31,12 @@ If it fails: a 401 means the connection is gone (`observer-connect`).
 
 ## 2. Ask what to monitor
 
-Collect, and ask when unknown, rather than guessing:
+A user who does not know where to start needs one question, not a list: "What
+would your customers notice first if it broke?" Give examples: their website,
+the API their customers call, the sign-in page. If you know their website,
+offer that, and go to step 3.
+
+Otherwise collect, and ask when unknown, rather than guessing:
 
 - The endpoints or systems (URLs, hosts and ports, databases, Prometheus
   queries) and which service each belongs to.
@@ -41,8 +48,8 @@ Collect, and ask when unknown, rather than guessing:
 - The status page subdomain they want (`<subdomain>.use.observer`).
 
 Use `observer-checks` to choose each `source_type` and its fields. A hosted
-check (step 3), heartbeat, manual and alert metrics need no agent; everything
-else does.
+check (step 3), domain name, third-party, heartbeat, manual and alert metrics
+need no agent; everything else does.
 
 ## 3. A public website or API: start with a hosted check
 
@@ -53,10 +60,22 @@ installed. If they asked for an agent, skip to step 4.
 1. Tell the user two things first: hosted checks are an experimental feature,
    and the check goes on a public status page (their first page, or a new one
    when they have none).
-2. `createHostedCheck` with `{ "url": "https://..." }`.
-3. Give the user `page.public_url`.
+2. `createHostedCheck` with `{ "url": "https://..." }`. For a website, add
+   `"related": true`: Observer then also watches its certificate and, where
+   the registry publishes a date, its domain name. They count toward the
+   plan's metrics and are on no status page.
+3. Give the user `page.public_url`. If the call made their first page, the
+   page wears the colours, type and icon of that website (`page.look`). When
+   the URL was an API, ask for their website and call `setPageLook` with the
+   page's id. `"copy_look": false` makes a plain page.
 4. Wait `first_result_eta_seconds`, then `getMetric` once with `check.id` and
    report what it measured.
+5. Offer email alerts, unless `listAlertDestinations` shows that somebody
+   gets them already. After a yes, `createAlertDestination` with
+   `{ "type": "email" }`: every alert goes to the person who approved the
+   connection, or to another member with `address`. Then
+   `testAlertDestination` with its id, and ask whether the email arrived.
+   `deleteAlertDestination` stops one; confirm by name first.
 
 Verify: `getMetric` shows a status and a value. `existing: true` means that
 URL was already watched and nothing was created.
@@ -64,12 +83,12 @@ If it fails: 503 `outside_in_unavailable` means hosted checks are not
 available; go on with an agent (step 4). 403 `quota_exceeded` is the plan's
 hosted check limit. A 400 names what is wrong with the URL: only public
 HTTP(S) addresses work, so an internal name or a private address needs an
-agent.
+agent. `address_not_a_member` on an alert means that only members of the
+organization can be added.
 
-If that is all the user wanted, stop here and offer one next step: email
-alerts (set up on the Alerts page of the console; alert destinations have no
-API) or another URL. For anything private (internal services, databases,
-Prometheus, CloudWatch, logs) go on with the agent.
+If that is all the user wanted, stop here and offer one next step, such as
+another URL. For anything private (internal services, databases, Prometheus,
+CloudWatch, logs) go on with the agent.
 
 ## 4. Get an Observer Agent
 
@@ -191,7 +210,8 @@ Observer is set up for <org>
 Status page: <public_url>
 Agent: <name> (<status>)
 Metrics: <n> created; <list any in no_data with the reason>
-Next: <SLOs, alerts in the console, incidents scopes, as relevant>
+Alerts: <who gets them, or none yet>
+Next: <SLOs, alerts, incidents scopes, as relevant>
 ```
 
 ## Rules
@@ -202,12 +222,15 @@ Next: <SLOs, alerts in the console, incidents scopes, as relevant>
 - Pages are public by default. Say so before you apply the first page, and
   before the first `createHostedCheck`.
 - Say that hosted checks are experimental whenever you offer or create one.
+- Never ask for a webhook URL or a key in the chat. Slack, PagerDuty and the
+  other kinds of alert are added on the Alerts page of the console.
 - Do not restart the client between creating an agent and the user saving
   its install command.
 
 ## Example requests
 
 - "Watch https://example.com and give me a status page."
+- "I am new to Observer. What should I watch first?"
 - "Set up Observer for me. Instructions: https://use.observer/llms.txt"
 - "Put a status page in front of api.example.com and our Postgres."
 - "We run everything on Kubernetes; get Observer monitoring checkout."

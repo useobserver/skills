@@ -1,6 +1,6 @@
 {
   "source": "apps/observer-mcp/generated/tools.ts",
-  "count": 57,
+  "count": 64,
   "tools": [
     {
       "name": "addIncidentNote",
@@ -44,7 +44,7 @@
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       }
     },
     {
@@ -93,6 +93,21 @@
       }
     },
     {
+      "name": "createAlertDestination",
+      "method": "POST",
+      "path": "/alert-destinations",
+      "scopes": [
+        "write:config"
+      ],
+      "summary": "Switch on email alerts for a member of the organization",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "createChangeEvent",
       "method": "POST",
       "path": "/change-events",
@@ -119,7 +134,7 @@
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       }
     },
     {
@@ -168,6 +183,21 @@
       }
     },
     {
+      "name": "deleteAlertDestination",
+      "method": "DELETE",
+      "path": "/alert-destinations/{id}",
+      "scopes": [
+        "write:config"
+      ],
+      "summary": "Stop sending alerts to a destination",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "deleteIncident",
       "method": "DELETE",
       "path": "/incidents/{id}",
@@ -189,7 +219,7 @@
       "scopes": [
         "write:config"
       ],
-      "summary": "Delete a config-managed metric by id or config_key",
+      "summary": "Delete a metric by id or config_key",
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
@@ -204,12 +234,12 @@
       "scopes": [
         "write:config"
       ],
-      "summary": "Delete a config-managed page by id or config_key",
+      "summary": "Delete a page by id or config_key",
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       }
     },
     {
@@ -224,7 +254,7 @@
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       }
     },
     {
@@ -234,7 +264,7 @@
       "scopes": [
         "write:config"
       ],
-      "summary": "Delete a config-managed service by id or config_key",
+      "summary": "Delete a service by id or config_key",
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
@@ -249,7 +279,7 @@
       "scopes": [
         "write:config"
       ],
-      "summary": "Delete a config-managed SLO by id or config_key",
+      "summary": "Delete a SLO by id or config_key",
       "annotations": {
         "readOnlyHint": false,
         "destructiveHint": true,
@@ -527,6 +557,21 @@
       }
     },
     {
+      "name": "listAlertDestinations",
+      "method": "GET",
+      "path": "/alert-destinations",
+      "scopes": [
+        "read:config"
+      ],
+      "summary": "List where the organization's alerts go",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "listAuditLog",
       "method": "GET",
       "path": "/audit-log",
@@ -677,6 +722,36 @@
       }
     },
     {
+      "name": "listThirdPartyComponents",
+      "method": "GET",
+      "path": "/third-party/components",
+      "scopes": [
+        "read:metrics"
+      ],
+      "summary": "List what a provider's status page reports, with the ids a third-party check needs (experimental)",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "listThirdPartyProviders",
+      "method": "GET",
+      "path": "/third-party/providers",
+      "scopes": [
+        "read:metrics"
+      ],
+      "summary": "List the providers a third-party check can follow (experimental)",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
       "name": "patchIncident",
       "method": "PATCH",
       "path": "/incidents/{id}",
@@ -703,7 +778,7 @@
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       }
     },
     {
@@ -797,6 +872,21 @@
       }
     },
     {
+      "name": "setPageLook",
+      "method": "POST",
+      "path": "/pages/{id}/look",
+      "scopes": [
+        "write:config"
+      ],
+      "summary": "Give a status page the look of a website",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
       "name": "startMaintenance",
       "method": "POST",
       "path": "/maintenances/{id}/start",
@@ -808,6 +898,21 @@
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "testAlertDestination",
+      "method": "POST",
+      "path": "/alert-destinations/{id}/test",
+      "scopes": [
+        "write:config"
+      ],
+      "summary": "Send a test alert to a destination",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
         "openWorldHint": true
       }
     },
@@ -839,7 +944,7 @@
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       }
     },
     {
@@ -854,7 +959,7 @@
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
-        "openWorldHint": false
+        "openWorldHint": true
       }
     }
   ]

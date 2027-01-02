@@ -186,8 +186,10 @@ rules. The validator keeps this list in step with the server.
 |---|---|
 | Account | `getMe` |
 | Observer Agents | `listAgents`, `getAgent`, `createAgent`, `rotateAgentKey`, `deleteAgent` |
-| Status pages | `listPages`, `getPage`, `updatePage`, `deletePage`, `listPageNews`, `postPageNews`, `updatePageNews`, `deletePageNews` |
+| Status pages | `listPages`, `getPage`, `updatePage`, `setPageLook`, `deletePage`, `listPageNews`, `postPageNews`, `updatePageNews`, `deletePageNews` |
 | Metrics | `listMetrics`, `getMetric`, `createHostedCheck`, `getMetricHistory`, `testProbe`, `getProbeTest`, `setManualMetricStatus`, `getMetricHeartbeat`, `rotateMetricHeartbeatUrl`, `deleteMetric` |
+| Alerts | `listAlertDestinations`, `createAlertDestination`, `testAlertDestination`, `deleteAlertDestination` |
+| Third-party checks | `listThirdPartyProviders`, `listThirdPartyComponents` |
 | Services and SLOs | `listServices`, `getService`, `deleteService`, `listSlos`, `getSlo`, `deleteSlo` |
 | SLA statements | `listSlaStatements`, `getSlaStatement` |
 | Incidents | `listIncidents`, `getIncident`, `createIncident`, `patchIncident`, `publishIncident`, `resolveIncident`, `appendIncidentMessage`, `draftIncidentFromMetric`, `deleteIncident`, `getIncidentImpact`, `draftIncidentUpdate`, `addIncidentNote`, `listIncidentNotes`, `exportIncidentEvidence` |
